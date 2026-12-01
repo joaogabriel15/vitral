@@ -22,7 +22,7 @@ jobs:
       - run: pnpm --dir e2e exec playwright install --with-deps chromium
       - run: pnpm build && pnpm --filter './examples/remotes/**' build
       - run: node e2e/memoria/run.mjs --out memoria.json >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: memoria
