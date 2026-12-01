@@ -79,7 +79,7 @@ jobs:
       - run: pnpm --dir e2e exec playwright install --with-deps ${{ matrix.browser == 'mobile' && 'chromium' || matrix.browser }}
       - run: pnpm build:all
       - run: pnpm --dir e2e test --shard=${{ matrix.shard }}/2
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-traces-${{ matrix.browser }}-${{ matrix.shard }}
@@ -100,7 +100,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --dir e2e exec playwright install --with-deps chromium
       - run: pnpm test:create
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-traces-create
@@ -135,7 +135,7 @@ jobs:
       - name: Compara
         shell: bash
         run: node bench/compare.mjs base.json head.json | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: bench
@@ -172,7 +172,7 @@ jobs:
         run: VISUAL_ROOT="$GITHUB_WORKSPACE/../base" pnpm --dir e2e exec playwright test -c visual --update-snapshots
       - name: Compara o PR com a base
         run: pnpm --dir e2e exec playwright test -c visual
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: visual-diff
